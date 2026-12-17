@@ -1,0 +1,987 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Premium executive palette */
+  --color-primary-indigo: #6B73FF;
+  --color-muted-lavender: #8B8EF9;
+  --color-light-periwinkle: #B8C0FF;
+  --color-violet-gray: #DDE0FF;
+  --color-warm-white: #FAFBFF;
+  --color-mist-blue: #F5F7FF;
+  --color-neutral-light: #F0F2FF;
+
+  /* Custom Executive Neutral Palette Overrides & Shades */
+  --color-neutral-55: #FAFBFF;
+  --color-neutral-101: #F3F5FA;
+  --color-neutral-150: #E2E4F0;
+  --color-neutral-350: #9AA0C2;
+  --color-neutral-355: #8C93B8;
+  --color-neutral-450: #747990;
+  --color-neutral-550: #5C6178;
+  --color-neutral-750: #2D2F44;
+  --color-neutral-805: #181928;
+  --color-neutral-808: #1C1D2E;
+  --color-neutral-850: #202136;
+  --color-neutral-955: #08090F;
+
+  /* Remap indigo/purple/violet to our primary, secondary, and accent colors */
+  --color-indigo-50: #FAFBFF;
+  --color-indigo-100: #EBEDFF;
+  --color-indigo-200: #D6DAFF;
+  --color-indigo-300: #B8C0FF;
+  --color-indigo-400: #9DA3FF;
+  --color-indigo-500: #8B8EF9;
+  --color-indigo-600: #6B73FF;
+  --color-indigo-700: #575EE6;
+  --color-indigo-800: #464CCC;
+  --color-indigo-900: #393EB2;
+  --color-indigo-950: #1A1D4E;
+
+  --color-purple-50: #FAFBFF;
+  --color-purple-100: #EBEDFF;
+  --color-purple-200: #D6DAFF;
+  --color-purple-300: #B8C0FF;
+  --color-purple-400: #9DA3FF;
+  --color-purple-500: #8B8EF9;
+  --color-purple-600: #6B73FF;
+  --color-purple-750: #575EE6;
+  --color-purple-800: #464CCC;
+  --color-purple-900: #393EB2;
+
+  --color-violet-50: #FAFBFF;
+  --color-violet-100: #EBEDFF;
+  --color-violet-200: #D6DAFF;
+  --color-violet-300: #B8C0FF;
+  --color-violet-400: #9DA3FF;
+  --color-violet-500: #8B8EF9;
+  --color-violet-600: #6B73FF;
+  --color-violet-750: #575EE6;
+  --color-violet-850: #464CCC;
+
+  /* Remap blue to Info & primary-secondary blend */
+  --color-blue-50: #F5F8FF;
+  --color-blue-100: #E6EEFF;
+  --color-blue-200: #C2D6FF;
+  --color-blue-300: #99BDFF;
+  --color-blue-400: #669BFF;
+  --color-blue-500: #3B82F6;
+  --color-blue-600: #2563EB;
+  --color-blue-700: #1D4ED8;
+  --color-blue-800: #1E40AF;
+  --color-blue-900: #1E3A8A;
+
+  /* Remap emerald and green to Success */
+  --color-emerald-50: #ECFDF5;
+  --color-emerald-100: #D1FAE5;
+  --color-emerald-200: #A7F3D0;
+  --color-emerald-300: #6EE7B7;
+  --color-emerald-400: #34D399;
+  --color-emerald-500: #10B981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065F46;
+  --color-emerald-900: #064E3B;
+
+  --color-green-50: #ECFDF5;
+  --color-green-100: #D1FAE5;
+  --color-green-200: #A7F3D0;
+  --color-green-300: #6EE7B7;
+  --color-green-400: #34D399;
+  --color-green-500: #10B981;
+  --color-green-600: #059669;
+
+  /* Remap yellow and amber to Warning */
+  --color-amber-55: #FFFDF5;
+  --color-amber-100: #FEF3C7;
+  --color-amber-200: #FDE68A;
+  --color-amber-300: #FCD34D;
+  --color-amber-400: #FBBF24;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #D97706;
+
+  --color-yellow-50: #FFFDF5;
+  --color-yellow-100: #FEF3C7;
+  --color-yellow-200: #FDE68A;
+  --color-yellow-300: #FCD34D;
+  --color-yellow-400: #FBBF24;
+  --color-yellow-500: #F59E0B;
+
+  /* Remap red Rose and Orange to Error */
+  --color-red-50: #FEF2F2;
+  --color-red-100: #FEE2E2;
+  --color-red-200: #FECACA;
+  --color-red-300: #FCA5A5;
+  --color-red-400: #F87171;
+  --color-red-500: #EF4444;
+  --color-red-600: #DC2626;
+
+  --color-rose-50: #FFF5F5;
+  --color-rose-100: #FEE2E2;
+  --color-rose-200: #FECACA;
+  --color-rose-300: #FCA5A5;
+  --color-rose-400: #F87171;
+  --color-rose-500: #EF4444;
+  --color-rose-600: #DC2626;
+
+  /* Remap sky and teal */
+  --color-sky-50: #F0F9FF;
+  --color-sky-100: #E0F2FE;
+  --color-sky-200: #BAE6FD;
+  --color-sky-300: #7DD3FC;
+  --color-sky-400: #38BDF8;
+  --color-sky-500: #0EA5E9;
+  --color-sky-600: #0284C7;
+
+  --color-teal-50: #F0FDFA;
+  --color-teal-100: #CCFBF1;
+  --color-teal-200: #99F6E4;
+  --color-teal-300: #5EEAD4;
+  --color-teal-400: #2DD4BF;
+  --color-teal-500: #14B8A6;
+  --color-teal-600: #0D9488;
+
+  /* Remap pink to soft heather and plum */
+  --color-pink-50: #fbf5f9;
+  --color-pink-100: #f6ebf4;
+  --color-pink-200: #eed6ea;
+  --color-pink-300: #dfb6da;
+  --color-pink-400: #ca8cbd;
+  --color-pink-500: #b36ba3;
+  --color-pink-600: #985188;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+/* Highly customizable and incredibly smooth multi-radial glow mesh background */
+.dreamy-mesh-bg {
+  background-color: #f2f3f8 !important;
+  background-image: 
+    radial-gradient(at 0% 100%, rgba(255, 175, 176, 0.22) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(154, 181, 166, 0.14) 0px, transparent 48%),
+    radial-gradient(at 50% 50%, rgba(193, 186, 255, 0.28) 0px, transparent 48%),
+    radial-gradient(at 0% 0%, rgba(254, 187, 158, 0.18) 0px, transparent 48%) !important;
+  background-attachment: fixed;
+}
+
+.dark .dreamy-mesh-bg {
+  background-color: #0b0c15 !important;
+  background-image: 
+    radial-gradient(at 0% 100%, rgba(168, 140, 149, 0.08) 0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(110, 131, 120, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(139, 142, 249, 0.08) 0px, transparent 50%),
+    radial-gradient(at 0% 0%, rgba(186, 140, 128, 0.06) 0px, transparent 50%) !important;
+  background-attachment: fixed;
+}
+
+/* Sidebar styles - Dreamy, translucent white with extremely high blur inspired by premium layout */
+.glass-sidebar {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(24px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 4px 0 24px -4px rgba(107, 115, 255, 0.015) !important;
+}
+
+.dark .glass-sidebar {
+  background: rgba(13, 14, 25, 0.55) !important;
+  backdrop-filter: blur(24px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.02) !important;
+  box-shadow: 4px 0 24px -4px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Mobile & Tablet view sidebar - 90% opacity background for maximum legibility */
+.mobile-sidebar {
+  background: rgba(255, 255, 255, 0.90) !important;
+  backdrop-filter: blur(24px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 4px 0 24px -4px rgba(107, 115, 255, 0.015) !important;
+}
+
+.dark .mobile-sidebar {
+  background: rgba(13, 14, 25, 0.90) !important;
+  backdrop-filter: blur(24px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.02) !important;
+  box-shadow: 4px 0 24px -4px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Ensure modals are solid and highly legible, refusing the glass translucent bg-white override */
+.solid-modal,
+.solid-modal.bg-white,
+div.solid-modal {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+  z-index: 9999 !important;
+}
+
+.solid-dropdown,
+.solid-dropdown.bg-white,
+.year-dropdown {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+  z-index: 999999 !important; /* Extremely high to be rendered on top of modals */
+}
+
+.dark .solid-modal,
+.dark .solid-modal.bg-white,
+.dark div.solid-modal,
+.dark .solid-modal.dark\:bg-neutral-900 {
+  background-color: #0c0a1a !important;
+  background: #0c0a1a !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+  z-index: 9999 !important;
+}
+
+.dark .solid-dropdown,
+.dark .solid-dropdown.dark\:bg-neutral-900,
+.dark .year-dropdown {
+  background-color: #0c0a1a !important;
+  background: #0c0a1a !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+  z-index: 999999 !important; /* Extremely high to be rendered on top of modals */
+}
+
+/* Custom glassy modal background matching other cards but with sufficient readability/contrast */
+.glassy-modal {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+}
+
+.dark .glassy-modal {
+  background-color: rgba(18, 19, 32, 0.8) !important;
+  backdrop-filter: blur(28px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Base body background */
+body {
+  background-color: #f2f3f8;
+  color: #1f2937;
+}
+
+.dark body {
+  background-color: #0b0c15;
+  color: #f3f4f6;
+}
+
+/* Rounded card styles inspired exactly by the soft organic concept design */
+.executive-card, .bg-white {
+  background-color: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 8px 32px -4px rgba(107, 115, 255, 0.02), 0 2px 10px -2px rgba(0, 0, 0, 0.01) !important;
+}
+
+.dark .executive-card, .dark .bg-neutral-900\/30, .dark .bg-white {
+  background-color: rgba(18, 19, 32, 0.55) !important;
+  backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.035) !important;
+  box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.55) !important;
+}
+
+.dark header, .dark header.bg-white {
+  background-color: #0c0a1a !important;
+}
+
+/* Let's keep dropdown options, input controls, and system overlays perfectly solid so they remain highly readable */
+select, input, option, .dropdown-content {
+  background-color: #ffffff !important;
+  backdrop-filter: none !important;
+}
+.dark select, .dark input, .dark option, .dark .dropdown-content {
+  background-color: #141522 !important;
+  backdrop-filter: none !important;
+}
+
+/* Elegant scrollbars */
+.scrollbar-hover::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-hover::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-hover::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+}
+
+.scrollbar-hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+.dark .scrollbar-hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dark .scrollbar-hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Base custom styles to make scrollbar hover look native and pristine */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Premium executive SaaS layout card and border radius overrides */
+.rounded-\[40px\] {
+  border-radius: 20px !important;
+}
+
+.rounded-\[32px\] {
+  border-radius: 18px !important;
+}
+
+.rounded-3xl {
+  border-radius: 18px !important;
+}
+
+.rounded-2xl {
+  border-radius: 14px !important;
+}
+
+/* Override cards for light and dark modes */
+.bg-white {
+  background-color: #ffffff;
+}
+
+.border-neutral-100 {
+  border-color: rgba(107, 115, 255, 0.05) !important;
+}
+
+.dark .dark\:border-neutral-800 {
+  border-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Muted dashboard subcard styling and fix typographies */
+.executive-subcard {
+  background-color: rgba(246, 247, 252, 0.55) !important;
+  border-radius: 16px !important;
+}
+
+.dark .executive-subcard {
+  background-color: rgba(20, 21, 34, 0.4) !important;
+  border-radius: 16px !important;
+}
+
+.border-neutral-101 {
+  border-color: rgba(107, 115, 255, 0.06) !important;
+}
+
+.dark .dark\:border-neutral-808 {
+  border-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+.border-neutral-808\/80 {
+  border-color: rgba(107, 115, 255, 0.04) !important;
+}
+
+.dark .dark\:border-neutral-808\/80 {
+  border-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Premium micro-shadows */
+.shadow-md {
+  box-shadow: 0 4px 18px -1px rgba(107, 115, 255, 0.035), 0 2px 6px -1px rgba(0, 0, 0, 0.01) !important;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 24px -5px rgba(107, 115, 255, 0.04), 0 4px 10px -2px rgba(0, 0, 0, 0.015) !important;
+}
+
+.shadow-sm {
+  box-shadow: 0 2px 8px -1px rgba(107, 115, 255, 0.015), 0 1px 3px -1px rgba(0, 0, 0, 0.01) !important;
+}
+
+/* Input elements styling */
+input, select, textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #8b8ef9 !important;
+  box-shadow: 0 0 0 3px rgba(139, 142, 249, 0.12) !important;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em !important;
+}
+
+/* Recharts premium tooltip custom styling */
+.recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(107, 115, 255, 0.1) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05) !important;
+}
+
+.dark .recharts-default-tooltip {
+  background-color: #141522 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Glassmorphism/Frosted glass effect for ALL interactive buttons */
+button {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.5) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+aside button,
+header button {
+  background: rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  opacity: 0.8 !important;
+  color: #475569 !important;
+  box-shadow: none !important;
+}
+
+aside button:hover,
+header button:hover {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  opacity: 1 !important;
+  color: #0f172a !important;
+}
+
+.dark aside button,
+.dark header button {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  opacity: 0.75 !important;
+  color: #94a3b8 !important;
+  box-shadow: none !important;
+}
+
+.dark aside button:hover,
+.dark header button:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  opacity: 1 !important;
+  color: #f1f5f9 !important;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.7) !important;
+  transform: translateY(-1px);
+}
+
+.dark button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.2), inset 0 1px 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark button:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.28), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-1px);
+}
+
+/* Glassify Indigo/Primary buttons with light, colorful white-glass filter */
+button.bg-indigo-600, 
+button.bg-indigo-500,
+button[class*="bg-indigo-"] {
+  background: rgba(238, 242, 255, 0.75) !important;
+  color: #4f46e5 !important;
+  border: 1px solid rgba(199, 210, 254, 0.75) !important;
+  box-shadow: 0 4px 12px 0 rgba(79, 70, 229, 0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+button.bg-indigo-600:hover, 
+button.bg-indigo-500:hover,
+button[class*="bg-indigo-"]:hover {
+  background: rgba(238, 242, 255, 0.92) !important;
+  border: 1px solid rgba(165, 180, 252, 0.9) !important;
+  box-shadow: 0 6px 16px 0 rgba(79, 70, 229, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+.dark button.bg-indigo-600,
+.dark button.bg-indigo-500,
+.dark button[class*="bg-indigo-"] {
+  background: rgba(99, 102, 241, 0.25) !important;
+  color: #e0e7ff !important;
+  border: 1px solid rgba(129, 140, 248, 0.3) !important;
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark button.bg-indigo-600:hover,
+.dark button.bg-indigo-500:hover,
+.dark button[class*="bg-indigo-"]:hover {
+  background: rgba(99, 102, 241, 0.38) !important;
+  border: 1px solid rgba(129, 140, 248, 0.45) !important;
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.22), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Glassify Emerald/Success buttons with glowing green glass theme */
+button.bg-emerald-600, 
+button.bg-emerald-500,
+button[class*="bg-emerald-"],
+button[class*="bg-green-"] {
+  background: rgba(240, 253, 250, 0.8) !important;
+  color: #059669 !important;
+  border: 1px solid rgba(167, 243, 208, 0.8) !important;
+  box-shadow: 0 4px 12px 0 rgba(5, 150, 105, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+button.bg-emerald-600:hover, 
+button.bg-emerald-500:hover,
+button[class*="bg-emerald-"]:hover,
+button[class*="bg-green-"]:hover {
+  background: rgba(240, 253, 250, 0.95) !important;
+  border: 1px solid rgba(110, 231, 183, 0.9) !important;
+  box-shadow: 0 6px 16px 0 rgba(5, 150, 105, 0.1), inset 0 1px 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+.dark button.bg-emerald-600,
+.dark button.bg-emerald-500,
+.dark button[class*="bg-emerald-"],
+.dark button[class*="bg-green-"] {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #d1fae5 !important;
+  border: 1px solid rgba(52, 211, 153, 0.3) !important;
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark button.bg-emerald-600:hover,
+.dark button.bg-emerald-500:hover,
+.dark button[class*="bg-emerald-"]:hover,
+.dark button[class*="bg-green-"]:hover {
+  background: rgba(16, 185, 129, 0.32) !important;
+  border: 1px solid rgba(52, 211, 153, 0.45) !important;
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.22), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+/* Glassmorphism adjustment for tab list buttons / segmented controls to let active states be extremely clear */
+.shadow-inner button,
+[class*="bg-neutral-"] button,
+[class*="bg-neutral-100"] button,
+[class*="bg-neutral-800"] button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #64748b !important;
+  opacity: 0.8;
+}
+
+.shadow-inner button:hover,
+[class*="bg-neutral-"] button:hover,
+[class*="bg-neutral-100"] button:hover,
+[class*="bg-neutral-800"] button:hover {
+  background: rgba(255, 255, 255, 0.45) !important;
+  color: #1e293b !important;
+  opacity: 1;
+}
+
+.dark .shadow-inner button,
+.dark [class*="bg-neutral-"] button,
+.dark [class*="bg-neutral-100"] button,
+.dark [class*="bg-neutral-800"] button {
+  color: #94a3b8 !important;
+}
+
+.dark .shadow-inner button:hover,
+.dark [class*="bg-neutral-"] button:hover,
+.dark [class*="bg-neutral-100"] button:hover,
+.dark [class*="bg-neutral-800"] button:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Explicitly style the ACTIVE items inside segmented toggles/tabs */
+.shadow-inner button.bg-white,
+[class*="bg-neutral-"] button.bg-white {
+  background: #ffffff !important;
+  border: 1px solid rgba(79, 70, 229, 0.25) !important;
+  color: #4f46e5 !important; /* Premium active deep Indigo color */
+  font-weight: 800 !important;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15), inset 0 1px 1px #fff !important;
+  opacity: 1 !important;
+}
+
+.dark .shadow-inner button.bg-white,
+.dark .shadow-inner button[class*="bg-neutral-700"],
+.dark [class*="bg-neutral-"] button.bg-white,
+.dark [class*="bg-neutral-"] button[class*="bg-neutral-700"] {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+  opacity: 1 !important;
+}
+
+/*
+==========================================================================
+Solid and high-contrast styling for submit/save action buttons inside modals,
+ensuring they stand out prominently and have 100% white text, refusing
+translucent or glass overrides.
+==========================================================================
+*/
+.solid-modal button[type="submit"],
+.solid-modal button.bg-indigo-600,
+.solid-modal button.bg-indigo-500,
+.solid-modal button.bg-rose-600,
+.solid-modal button.bg-emerald-600,
+button.solid-submit-btn {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Specific background styles for each button type inside modals */
+.solid-modal button[type="submit"].bg-rose-600,
+.solid-modal button.bg-rose-600 {
+  background: #e11d48 !important;
+  border: 1px solid #f43f5e !important;
+  box-shadow: 0 4px 14px 0 rgba(225, 29, 72, 0.4) !important;
+}
+.solid-modal button[type="submit"].bg-rose-600:hover,
+.solid-modal button.bg-rose-600:hover {
+  background: #be123c !important;
+  box-shadow: 0 6px 20px 0 rgba(225, 29, 72, 0.6) !important;
+}
+
+.solid-modal button[type="submit"].bg-emerald-600,
+.solid-modal button.bg-emerald-600 {
+  background: #059669 !important;
+  border: 1px solid #10b981 !important;
+  box-shadow: 0 4px 14px 0 rgba(5, 150, 105, 0.4) !important;
+}
+.solid-modal button[type="submit"].bg-emerald-600:hover,
+.solid-modal button.bg-emerald-600:hover {
+  background: #047857 !important;
+  box-shadow: 0 6px 20px 0 rgba(5, 150, 105, 0.6) !important;
+}
+
+/* Default primary (Indigo) button solid style */
+.solid-modal button[type="submit"],
+.solid-modal button.bg-indigo-600,
+.solid-modal button.bg-indigo-500,
+button.solid-submit-btn {
+  background: #4f46e5 !important;
+  border: 1px solid #6366f1 !important;
+  box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.4) !important;
+}
+.solid-modal button[type="submit"]:hover,
+.solid-modal button.bg-indigo-600:hover,
+.solid-modal button.bg-indigo-500:hover,
+button.solid-submit-btn:hover {
+  background: #4338ca !important;
+  box-shadow: 0 6px 20px 0 rgba(79, 70, 229, 0.6) !important;
+}
+
+/* ====== DARK MODE SOLID BUTTONS (SUPER BRIGHT AND OUTSTANDING) ====== */
+.dark .solid-modal button[type="submit"],
+.dark .solid-modal button.bg-indigo-600,
+.dark .solid-modal button.bg-indigo-500,
+.dark .solid-modal button.bg-rose-600,
+.dark .solid-modal button.bg-emerald-600,
+.dark button.solid-submit-btn {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.dark .solid-modal button[type="submit"].bg-rose-600,
+.dark .solid-modal button.bg-rose-600 {
+  background: #f43f5e !important;
+  border: 1px solid #fb7185 !important;
+  box-shadow: 0 4px 20px 0 rgba(244, 63, 94, 0.5) !important;
+}
+.dark .solid-modal button[type="submit"].bg-rose-600:hover,
+.dark .solid-modal button.bg-rose-600:hover {
+  background: #e11d48 !important;
+  box-shadow: 0 6px 24px 0 rgba(244, 63, 94, 0.7) !important;
+}
+
+.dark .solid-modal button[type="submit"].bg-emerald-600,
+.dark .solid-modal button.bg-emerald-600 {
+  background: #10b981 !important;
+  border: 1px solid #34d399 !important;
+  box-shadow: 0 4px 20px 0 rgba(16, 185, 129, 0.5) !important;
+}
+.dark .solid-modal button[type="submit"].bg-emerald-600:hover,
+.dark .solid-modal button.bg-emerald-600:hover {
+  background: #059669 !important;
+  box-shadow: 0 6px 24px 0 rgba(16, 185, 129, 0.7) !important;
+}
+
+.dark .solid-modal button[type="submit"],
+.dark .solid-modal button.bg-indigo-600,
+.dark .solid-modal button.bg-indigo-500,
+.dark button.solid-submit-btn {
+  background: #6366f1 !important;
+  border: 1px solid #818cf8 !important;
+  box-shadow: 0 4px 20px 0 rgba(99, 102, 241, 0.5) !important;
+}
+
+/* Force solid gradient on Login page primary button, bypassing global button glass reset */
+button.login-submit-btn {
+  background: linear-gradient(to right, #818cf8, #c084fc) !important;
+  color: #ffffff !important;
+  backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  opacity: 1 !important;
+}
+button.login-submit-btn:hover {
+  background: linear-gradient(to right, #6366f1, #a855f7) !important;
+}
+.dark button.login-submit-btn {
+  background: linear-gradient(to right, #6366f1, #a78bfa) !important;
+  color: #ffffff !important;
+}
+/*
+==========================================================================
+Ultimate high-specificity overrides at the bottom of the cascade to enforce 
+100% solid, non-transparent, non-blurred backgrounds and 100% opacity for 
+dropdown selectors (especially .year-dropdown, .solid-dropdown, and others) 
+in both light and dark themes.
+==========================================================================
+*/
+body div.year-dropdown,
+body div.solid-dropdown,
+body .year-dropdown,
+body .solid-dropdown {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  z-index: 999999 !important; /* High enough to be rendered on top of modals */
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark body div.year-dropdown,
+.dark body div.solid-dropdown,
+.dark body .year-dropdown,
+.dark body .solid-dropdown {
+  background-color: #0c0a1a !important;
+  background: #0c0a1a !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  z-index: 999999 !important; /* High enough to be rendered on top of modals */
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Custom vibrant button style for dark mode requested by user */
+.dark button.vibrant-btn {
+  background: #6B73FF !important;
+  color: #ffffff !important;
+  border: 1px solid #8c92ff !important;
+  box-shadow: 0 4px 20px 0 rgba(107, 115, 255, 0.4) !important;
+  opacity: 1 !important;
+}
+
+.dark button.vibrant-btn:hover {
+  background: #5058e6 !important;
+  border: 1px solid #6B73FF !important;
+  box-shadow: 0 6px 24px 0 rgba(107, 115, 255, 0.55) !important;
+}
+
+/*
+==========================================================================
+Date Picker & Calendar High-Specificity Overrides
+Enforce 100% opaque, solid backgrounds, no glass blurs, and flawless colors.
+==========================================================================
+*/
+
+/* 1. Ensure the date picker popover container is fully solid and has a strong shadow */
+[data-radix-popover-portal] div[role="dialog"],
+[data-radix-popover-portal] > div,
+[data-radix-portal] div[role="dialog"],
+div[data-radix-portal] > div,
+.z-\[100000\],
+.z-\[100001\] {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  z-index: 999999 !important; /* Higher than modal */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  color: #000000 !important;
+}
+
+[data-radix-popover-portal] div[role="dialog"] *:not([aria-selected="true"]):not([aria-selected="true"] *):not(.bg-indigo-600 *),
+[data-radix-popover-portal] > div *:not([aria-selected="true"]):not([aria-selected="true"] *):not(.bg-indigo-600 *),
+[data-radix-portal] div[role="dialog"] *:not([aria-selected="true"]):not([aria-selected="true"] *):not(.bg-indigo-600 *),
+div[data-radix-portal] > div *:not([aria-selected="true"]):not([aria-selected="true"] *):not(.bg-indigo-600 *),
+.z-\[100000\] *:not([aria-selected="true"]):not([aria-selected="true"] *):not(.bg-indigo-600 *),
+.z-\[100001\] *:not([aria-selected="true"]):not([aria-selected="true"] *):not(.bg-indigo-600 *) {
+  color: #000000 !important;
+}
+
+.dark [data-radix-popover-portal] div[role="dialog"],
+.dark [data-radix-popover-portal] > div,
+.dark [data-radix-portal] div[role="dialog"],
+.dark div[data-radix-portal] > div,
+.dark .z-\[100000\],
+.dark .z-\[100001\] {
+  background-color: #0c0a1a !important;
+  background: #0c0a1a !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  z-index: 999999 !important; /* Higher than modal */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #f5f5f5 !important;
+}
+
+.dark [data-radix-popover-portal] div[role="dialog"] *:not([aria-selected="true"]):not([aria-selected="true"] *),
+.dark [data-radix-popover-portal] > div *:not([aria-selected="true"]):not([aria-selected="true"] *),
+.dark [data-radix-portal] div[role="dialog"] *:not([aria-selected="true"]):not([aria-selected="true"] *),
+.dark div[data-radix-portal] > div *:not([aria-selected="true"]):not([aria-selected="true"] *),
+.dark .z-\[100000\] *:not([aria-selected="true"]):not([aria-selected="true"] *),
+.dark .z-\[100001\] *:not([aria-selected="true"]):not([aria-selected="true"] *) {
+  color: #f5f5f5 !important;
+}
+
+/* 2. Completely reset any global button styles inside react-day-picker and popovers */
+.rdp button,
+.rdp-day,
+button.rdp-day,
+button.rdp-nav_button,
+.rdp-dropdown button,
+[data-radix-popover-portal] button,
+[data-radix-portal] button {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+  color: #171717 !important; /* Force font black in light mode */
+}
+
+.dark .rdp button,
+.dark .rdp-day,
+.dark button.rdp-day,
+.dark button.rdp-nav_button,
+.dark .rdp-dropdown button,
+.dark [data-radix-popover-portal] button,
+.dark [data-radix-portal] button {
+  color: #f5f5f5 !important; /* Force off-white in dark mode */
+}
+
+/* 3. Re-apply beautiful hover states for calendar days */
+.rdp button:hover,
+button.rdp-day:hover {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+.dark .rdp button:hover,
+.dark button.rdp-day:hover {
+  background-color: #1e1b4b !important;
+  color: #ffffff !important;
+}
+
+/* 4. Ensure SELECTED dates have a prominent, solid indigo background (100% opaque) and white text */
+.rdp button[aria-selected="true"],
+button.rdp-day[aria-selected="true"],
+.rdp button.bg-indigo-600,
+.rdp button.bg-indigo-500 {
+  background-color: #4f46e5 !important;
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.dark .rdp button[aria-selected="true"],
+.dark button.rdp-day[aria-selected="true"],
+.dark .rdp button.dark\:bg-indigo-500 {
+  background-color: #6366f1 !important;
+  background: #6366f1 !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+/* 5. Fix Today styling */
+.rdp button.rdp-day_today {
+  background-color: #f1f5f9 !important;
+  color: #4f46e5 !important;
+  font-weight: 800 !important;
+}
+
+.dark .rdp button.rdp-day_today {
+  background-color: #1e293b !important;
+  color: #818cf8 !important;
+  font-weight: 800 !important;
+}
+
+
+/*
+==========================================================================
+Tombol aksi solid (Button varian primary, danger, success).
+Menimpa gaya kaca global di atas. Warna diatur lewat variabel per varian,
+jadi cukup ubah di sini. Disabled tetap berwarna, hanya sedikit diredupkan.
+==========================================================================
+*/
+button.btn-primary { --solid: #6B73FF; --solid-hover: #575EE6; --solid-glow: rgba(107, 115, 255, 0.35); }
+button.btn-danger  { --solid: #e11d48; --solid-hover: #be123c; --solid-glow: rgba(225, 29, 72, 0.30); }
+button.btn-success { --solid: #059669; --solid-hover: #047857; --solid-glow: rgba(5, 150, 105, 0.30); }
+
+:root button.btn-solid.btn-solid {
+  background: var(--solid) !important;
+  color: #ffffff !important;
+  border: 1px solid transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  box-shadow: 0 6px 16px -4px var(--solid-glow) !important;
+}
+:root button.btn-solid.btn-solid:hover {
+  background: var(--solid-hover) !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 8px 20px -4px var(--solid-glow) !important;
+}
+:root button.btn-solid.btn-solid:disabled {
+  background: var(--solid) !important;
+  opacity: 0.6 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}

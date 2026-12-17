@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+// Role: Operator | Assessor | Admin (Admin = pihak sekolah yang memutuskan kelayakan)
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         String   @default("Operator")
+  is_active    Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  created  Application[] @relation("CreatedBy")
+  assessed Application[] @relation("AssessedBy")
+  decided  Application[] @relation("DecidedBy")
+  configs  ScoringConfig[]
+  corrections Correction[]
+
+  @@map("users")
+}
+
+// Satu baris = satu pengajuan bantuan (data siswa disimpan langsung di sini supaya sederhana).
+// Status: PENDING_VERIFICATION (diajukan siswa) -> SUBMITTED (diverifikasi operator)
+//   -> RECOMMENDED | NOT_RECOMMENDED -> APPROVED | REJECTED | SURVEYED (menunggu Admin)
+//   INVALID_DATA = data/dokumen bermasalah (bisa ditandai boleh diajukan ulang)
+// Dokumen hanya disimpan untuk pengajuan aktif dan APPROVED; selebihnya dihapus.
+model Application {
+  id           String @id @default(cuid())
+  academicYear String @map("academic_year")
+
+  // Data siswa & keluarga
+  nis         String
+  studentName String @map("student_name")
+  className   String @map("class_name")
+  gender      String
+  address     String
+  parentName  String @map("parent_name")
+  parentJob   String @map("parent_job")
+  parentIncome Int   @map("parent_income") // penghasilan orang tua per bulan (Rp)
+  dependents  Int    // jumlah tanggungan keluarga
+  houseStatus String @map("house_status") // Milik | Sewa | Menumpang
+
+  // Penanda dokumen yang diunggah (berkas aslinya ada di tabel documents; dihapus bila pengajuan tidak dilanjutkan)
+  hasSktm        Boolean @default(false) @map("has_sktm")
+  hasKk          Boolean @default(false) @map("has_kk")
+  hasIncomeProof Boolean @default(false) @map("has_income_proof")
+
+  // Skor otomatis (0-100) + rincian dalam teks JSON (SQL Server tidak punya tipe Json di Prisma)
+  autoScore      Int @map("auto_score")
+  scoringVersion Int @map("scoring_version") // versi bobot yang dipakai
+  scoreDetail String @map("score_detail")
+
+  status String @default("SUBMITTED")
+
+  // Penilaian asesor
+  assessorId   String?   @map("assessor_id")
+  assessorNote String?   @map("assessor_note")
+  assessedAt   DateTime? @map("assessed_at")
+
+  // Hasil survei rumah
+  surveyScore Int?      @map("survey_score") // 0-100
+  surveyNote  String?   @map("survey_note")
+  surveyedAt  DateTime? @map("surveyed_at")
+
+  // Keputusan akhir sekolah
+  decisionNote String?   @map("decision_note")
+  decidedById  String?   @map("decided_by_id")
+  decidedAt    DateTime? @map("decided_at")
+
+  // Tiket & sumber pengajuan
+  ticketCode String? @map("ticket_code")
+  source     String  @default("OPERATOR") // STUDENT | OPERATOR
+
+  // Data Tidak Valid
+  invalidNote String?  @map("invalid_note")
+  canResubmit Boolean? @map("can_resubmit")
+  // Admin membuka NIS agar bisa mengajukan lagi (koreksi kesalahan manusia)
+  nisReopened Boolean  @default(false) @map("nis_reopened")
+
+  createdById String?  @map("created_by_id") // kosong = diajukan siswa tanpa login
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  documents   Document[]
+  corrections Correction[]
+  createdBy User?  @relation("CreatedBy", fields: [createdById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  assessor  User? @relation("AssessedBy", fields: [assessorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  decidedBy User? @relation("DecidedBy", fields: [decidedById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([nis, academicYear])
+  @@index([ticketCode])
+  @@index([status])
+  @@map("applications")
+}
+
+// Versi bobot penilaian (v1, v2, ...). Parameter yang sama persis tidak dibuat ulang, cukup diaktifkan.
+// Hanya kolom isActive yang berubah; parameter tiap versi tidak pernah diubah.
+model ScoringConfig {
+  id          String   @id @default(cuid())
+  version     Int      @unique
+  wIncome     Int      @map("w_income")
+  wDependents Int      @map("w_dependents")
+  wHouse      Int      @map("w_house")
+  wDocuments  Int      @map("w_documents")
+  threshold   Int      // ambang skor otomatis "disarankan lanjut survei"
+  surveyApprove Int    @default(70) @map("survey_approve") // nilai survei >= ini: disetujui otomatis
+  surveyReject  Int    @default(50) @map("survey_reject")  // nilai survei < ini: ditolak otomatis
+  isActive    Boolean  @default(false) @map("is_active")   // hanya satu versi yang aktif
+  note        String?
+  createdById String   @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  createdBy User @relation(fields: [createdById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("scoring_configs")
+}
+
+// Berkas dokumen disimpan langsung di database (maks 2 MB per file, dibatasi di backend)
+model Document {
+  id            String   @id @default(cuid())
+  applicationId String   @map("application_id")
+  type          String   // SKTM | KK | INCOME_PROOF
+  fileName      String   @map("file_name")
+  mimeType      String   @map("mime_type")
+  size          Int
+  data          Bytes
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@map("documents")
+}
+
+// Jejak koreksi oleh Admin (mundurkan status / buka-tutup NIS)
+model Correction {
+  id            String   @id @default(cuid())
+  applicationId String   @map("application_id")
+  action        String   // ROLLBACK | REOPEN_NIS | CLOSE_NIS
+  fromStatus    String   @map("from_status")
+  toStatus      String?  @map("to_status")
+  reason        String
+  byId          String   @map("by_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  by          User        @relation(fields: [byId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("corrections")
+}
